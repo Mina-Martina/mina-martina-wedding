@@ -11,5 +11,12 @@ document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault()
 document.getElementById('guestbook').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('sender').value.trim(),message=document.getElementById('wish').value.trim();if(!name||!message||name.length>100||message.length>1500)return result('message-result','اكتبي الاسم والرسالة من فضلك.',false);send(e.currentTarget,'message-result','messages',{name,message})});
 const target=new Date('2027-01-28T18:00:00+02:00').getTime();function tick(){const delta=Math.max(0,target-Date.now());const vals=[Math.floor(delta/86400000),Math.floor(delta%86400000/3600000),Math.floor(delta%3600000/60000),Math.floor(delta%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(delta===0)document.getElementById('count-note').textContent='الليلة المنتظرة وصلت! 🎉'}tick();setInterval(tick,1000);
 const PHOTO_APP_URL = "https://script.google.com/macros/s/AKfycbzVn6r1PzArnLPCXibspvYFGqaUrBPW9Z3DtlCO5F5TvlPkFUV0d2uEoSpORqOOKcdu/exec";
-if (PHOTO_APP_URL.startsWith('https://script.google.com/macros/s/') && PHOTO_APP_URL.endsWith('/exec')) { const frame=document.getElementById('upload-frame');frame.src=PHOTO_APP_URL;frame.style.display='block';document.getElementById('upload-not-ready').style.display='none';}
+const frame = document.getElementById("upload-frame");
+const notice = document.getElementById("upload-not-ready");
+
+frame.style.display = "none";
+
+notice.style.display = "block";
+notice.textContent =
+  "📸🎥 بنجهز استقبال صور وفيديوهات فرحنا. قريبًا هتقدروا تبعتولنا أجمل ذكرياتكم من هنا ❤️";
 </script></body></html>
