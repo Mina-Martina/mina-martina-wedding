@@ -14,9 +14,10 @@ const PHOTO_APP_URL = "https://script.google.com/macros/s/AKfycbzVn6r1PzArnLPCXi
 const frame = document.getElementById("upload-frame");
 const notice = document.getElementById("upload-not-ready");
 
-frame.style.display = "none";
+if (PHOTO_APP_URL.startsWith("https://script.google.com/macros/s/")) {
+  frame.src = PHOTO_APP_URL;
+  frame.style.display = "block";
+  notice.style.display = "none";
+}
 
-notice.style.display = "block";
-notice.textContent =
-  "📸🎥 بنجهز استقبال صور وفيديوهات فرحنا. قريبًا هتقدروا تبعتولنا أجمل ذكرياتكم من هنا ❤️";
 </script></body></html>
